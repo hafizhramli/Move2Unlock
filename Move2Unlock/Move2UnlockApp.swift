@@ -11,7 +11,7 @@ import SwiftUI
 struct Move2UnlockApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SplashView()
         }
     }
 }

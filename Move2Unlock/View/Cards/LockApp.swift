@@ -6,10 +6,13 @@
 //
 import SwiftUI
 
-struct DataViewAppLockSettings: View {
+struct LockApp: View {
     var body: some View {
             ZStack(){
-                VStack{
+                VStack(alignment: .leading, spacing: 24){
+                    Text("Lock Screen")
+                        .font(.title2)
+                        .fontWeight(.bold)
                     HStack{
                         VStack(alignment: .center){
                             ZStack{
@@ -71,11 +74,7 @@ struct DataViewAppLockSettings: View {
                         }
                         .padding(5)
                     }
-                    Text("Lock App")
-                        .font(.headline)
-                        .bold()
-                        .foregroundColor(.black)
-                        .padding(.top, 10)
+                    
                 }
                 
             }
@@ -88,5 +87,5 @@ struct DataViewAppLockSettings: View {
 }
 
 #Preview {
-    DataViewAppLockSettings()
+    LockApp()
 }

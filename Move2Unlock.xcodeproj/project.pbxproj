@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		8117BBC82F88E2DA00219CCF /* Move2Unlock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Move2Unlock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		81DA57B72F92781D00CFADEC /* Move2Unlock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Move2Unlock.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -33,16 +33,8 @@
 			isa = PBXGroup;
 			children = (
 				8117BBCA2F88E2DA00219CCF /* Move2Unlock */,
-				8117BBC92F88E2DA00219CCF /* Products */,
+				81DA57B72F92781D00CFADEC /* Move2Unlock.app */,
 			);
-			sourceTree = "<group>";
-		};
-		8117BBC92F88E2DA00219CCF /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				8117BBC82F88E2DA00219CCF /* Move2Unlock.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -67,7 +59,7 @@
 			packageProductDependencies = (
 			);
 			productName = Move2Unlock;
-			productReference = 8117BBC82F88E2DA00219CCF /* Move2Unlock.app */;
+			productReference = 81DA57B72F92781D00CFADEC /* Move2Unlock.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -95,7 +87,7 @@
 			mainGroup = 8117BBBF2F88E2DA00219CCF;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 8117BBC92F88E2DA00219CCF /* Products */;
+			productRefGroup = 8117BBBF2F88E2DA00219CCF;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (

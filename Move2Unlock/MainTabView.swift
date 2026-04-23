@@ -9,9 +9,14 @@ import SwiftUI
 struct MainTabView: View {
     var body: some View {
         TabView {
-            Home()
+            Dashboard()
                 .tabItem {
-                    Label("Home", systemImage: "house")
+                    Label("Dashboard", systemImage: "heart.fill")
+                }
+            
+            Activity()
+                .tabItem {
+                    Label("Activity", systemImage: "figure.walk")
                 }
             
             Settings()

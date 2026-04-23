@@ -1,6 +1,14 @@
 import SwiftUI
 
+enum ModalStepperType {
+    case step
+    case screen
+    case time
+}
+
 struct EnclosureExpandView: View {
+    var stepperType: ModalStepperType = .step
+    @Binding var value: Int
     @State private var isExpanded = false
     
     var body: some View {
@@ -19,30 +27,24 @@ struct EnclosureExpandView: View {
         .buttonStyle(PlainButtonStyle())
         // Contoh implementasi untuk expand / memunculkan sheet
         .sheet(isPresented: $isExpanded) {
-            ModalContentView()
-                .presentationDetents([.medium, .large])
-                .presentationDragIndicator(.visible)
+            switch stepperType {
+            case .step:
+                StepCountModal(value: $value)
+                    .presentationDetents([.medium, .large])
+                    // Drag indicator bisa dimatikan jika modal sudah memiliki custom Capsule indicator
+                    // .presentationDragIndicator(.hidden)
+            case .screen:
+                ScreenCountModal(value: $value)
+                    .presentationDetents([.medium, .large])
+            case .time:
+                TimeCountModal(value: $value)
+                    .presentationDetents([.medium, .large])
+            }
         }
     }
 }
 
-// MARK: - Konten di dalam Modal
-struct ModalContentView: View {
-    var body: some View {
-        VStack(spacing: 20) {
-            Text("Detail Langkah")
-                .font(.headline)
-                .padding(.top, 30)
-            
-            Text("432 Steps")
-                .font(.system(size: 40, weight: .bold))
-            
-            Spacer()
-        }
-        .padding()
-    }
-}
-
+// NOTE: Konten ModalContentView telah digantikan oleh file modal masing-masing di dalam folder Modals.
 // MARK: - Custom Arrow Icon
 struct CustomArrowIcon: View {
     var size: CGFloat = 18
@@ -82,5 +84,5 @@ struct CustomTail: Shape {
 }
 
 #Preview {
-    EnclosureExpandView()
+    EnclosureExpandView(value: .constant(432))
 }

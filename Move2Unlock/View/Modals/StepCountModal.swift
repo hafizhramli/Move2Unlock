@@ -2,7 +2,8 @@ import SwiftUI
 
 struct StepCountModal: View {
     @Environment(\.dismiss) var dismiss
-    @State private var stepCount: Int = 1000
+    @Binding var value: Int
+    @State private var tempValue: Int = 0
     
     var body: some View {
         VStack(spacing: 0) {
@@ -27,8 +28,8 @@ struct StepCountModal: View {
                 Spacer()
                 
                 ButtonSubmitView {
-                    // TODO: Aksi untuk submit data
-                    print("Step Count Disubmit: \(stepCount)")
+                    value = tempValue
+                    print("Step Count Disubmit: \(value)")
                     dismiss()
                 }
             }
@@ -38,7 +39,7 @@ struct StepCountModal: View {
             
             // Komponen Stepper untuk memilih angka
             StepperStepView(
-                selectedValue: $stepCount,
+                selectedValue: $tempValue,
                 range: 1...10000, // Range bisa disesuaikan
                 unitLabel: "Step"
             )
@@ -48,6 +49,9 @@ struct StepCountModal: View {
             // Menambah sedikit kelegaan di bagian bawah
         }
         .background(Color(.systemBackground))
+        .onAppear {
+            tempValue = value
+        }
         // Apabila ditaruh di custom modifier, bisa menggunakan corner radius
     }
 }
@@ -57,7 +61,7 @@ struct StepCountModal: View {
         .ignoresSafeArea()
         // Contoh melihat modal jika dirender setengah layar
         .overlay(
-            StepCountModal()
+            StepCountModal(value: .constant(1000))
                 .frame(height: 400)
                 .clipShape(RoundedRectangle(cornerRadius: 30))
                 .padding(.horizontal, 10),

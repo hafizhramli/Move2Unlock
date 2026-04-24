@@ -39,15 +39,15 @@ struct ResetTime: View {
         .background(
             LinearGradient(
                 gradient: Gradient(colors: [
-                    Color(red: 85/255, green: 153/255, blue: 236/255), // Light vibrant blue
-                    Color(red: 104/255, green: 82/255, blue: 250/255)  // Purple/Indigo
+                    Color.gradientBlue, // Light vibrant blue
+                    Color.gradientPurple  // Purple/Indigo
                 ]),
                 startPoint: .leading,
                 endPoint: .trailing
             )
         )
         .cornerRadius(24)
-        .shadow(color: Color(red: 104/255, green: 82/255, blue: 250/255).opacity(0.3), radius: 15, x: 0, y: 8)
+        .shadow(color: Color.gradientPurple.opacity(0.3), radius: 15, x: 0, y: 8)
         
         // Timer Logic Binding
         .onAppear(perform: updateTimer)

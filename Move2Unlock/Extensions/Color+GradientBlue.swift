@@ -5,3 +5,7 @@ extension Color {
     /// RGB: (85, 120, 235)
     static let gradientBlue = Color(red: 85/255, green: 120/255, blue: 235/255)
 }
+
+#Preview {
+    Color.gradientBlue
+}

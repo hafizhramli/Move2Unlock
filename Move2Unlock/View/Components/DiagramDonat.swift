@@ -3,8 +3,8 @@ import SwiftUI
 struct DiagramDonat: View {
     var progress: Double
     var lineWidth: CGFloat = 20
-    var trackColor: Color = Color(red: 37/255, green: 27/255, blue: 157/255)
-    var progressColor: Color = Color(red: 38/255, green: 191/255, blue: 251/255)
+    var trackColor: Color = .deepPurple
+    var progressColor: Color = .skyBlue
     
     var body: some View {
         ZStack {

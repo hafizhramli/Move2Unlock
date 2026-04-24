@@ -13,13 +13,13 @@ struct ScreenTimeLimits: View {
                     .fontWeight(.bold)
                 Spacer()
                 Image(systemName: "clock")
-                    .font(.system(size: 20, weight: .semibold))
-                    .foregroundColor(Color(red: 80/255, green: 70/255, blue: 200/255))
+                    .font(.system(size: 20, weight: .bold))
+                    .foregroundColor(.mediumPurple)
 //                    .padding(8)
-                    .background(
-                        Circle()
-                            .strokeBorder(Color(red: 80/255, green: 70/255, blue: 200/255), lineWidth: 1.5)
-                    )
+//                    .background(
+//                        Circle()
+//                            .strokeBorder(Color.mediumPurple, lineWidth: 1.5)
+//                    )
             }
 
             // Daily Limit Row

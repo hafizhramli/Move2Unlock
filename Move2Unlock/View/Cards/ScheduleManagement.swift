@@ -53,15 +53,15 @@ struct ScheduleManagement: View {
         .background(
             LinearGradient(
                 gradient: Gradient(colors: [
-                    Color(red: 85/255, green: 120/255, blue: 235/255),  // Blue
-                    Color(red: 110/255, green: 80/255, blue: 230/255)   // Purple
+                    Color.gradientBlue,  // Blue
+                    Color.gradientPurple   // Purple
                 ]),
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
         )
         .clipShape(RoundedRectangle(cornerRadius: 24))
-        .shadow(color: Color(red: 100/255, green: 90/255, blue: 230/255).opacity(0.35), radius: 16, x: 0, y: 8)
+        .shadow(color: Color.gradientPurple.opacity(0.35), radius: 16, x: 0, y: 8)
         
         // Modals
         .sheet(isPresented: $showStartSleepModal) {

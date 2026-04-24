@@ -14,7 +14,7 @@ struct DailyStep: View {
                 
                 Text("\(steps)")
                     .font(.system(size: 52, weight: .bold))
-                    .foregroundColor(Color(red: 58/255, green: 80/255, blue: 235/255))
+                    .foregroundColor(.vibrantBlue)
                 
                 Text("Step today")
                     .font(.headline)
@@ -36,7 +36,7 @@ struct DailyStep: View {
         .frame(maxWidth: .infinity)
         .background(
             RoundedRectangle(cornerRadius: 24)
-                .fill(Color(red: 178/255, green: 228/255, blue: 210/255)) // Mint green
+                .fill(Color.mintGreen) // Mint green
                 .shadow(color: Color.black.opacity(0.08), radius: 16, x: 0, y: 8)
         )
         .clipShape(RoundedRectangle(cornerRadius: 24))

@@ -1,21 +1,21 @@
 import SwiftUI
 
 struct StepUnlock: View {
-    var currentSteps: Int = 758
-    var targetSteps: Int = 1000
-    var rewardMinutes: Int = 15
-    var onStart: () -> Void = {}
+    @AppStorage("stepsRequired") private var targetSteps: Int = 1000
+    @AppStorage("timeRewardMinutes") private var rewardMinutes: Int = 15
+    @StateObject private var pedometer = PedometerManager()
+    
     var onSkip: () -> Void = {}
     
     // Remaining steps to reach the target
     var stepsRemaining: Int {
-        max(0, targetSteps - currentSteps)
+        max(0, targetSteps - pedometer.currentSteps)
     }
     
     // Progress ratio for the bar
     var progress: Double {
         if targetSteps == 0 { return 0 }
-        return Double(currentSteps) / Double(targetSteps)
+        return Double(pedometer.currentSteps) / Double(targetSteps)
     }
     
     var body: some View {
@@ -30,15 +30,26 @@ struct StepUnlock: View {
                     .font(.system(size: 16, weight: .bold))
                     .foregroundColor(.white)
                     .padding(8)
-                    .background(Color(red: 40/255, green: 27/255, blue: 164/255))
+                    .background(Color.deepPurple)
                     .clipShape(Circle())
             }
             
             // Step Count
             VStack(alignment: .leading, spacing: 4) {
-                Text("\(currentSteps)")
-                    .font(.system(size: 48, weight: .bold))
-                    .foregroundColor(Color(red: 40/255, green: 27/255, blue: 164/255))
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text("\(pedometer.currentSteps)")
+                        .font(.system(size: 48, weight: .bold))
+                        .foregroundColor(Color.vibrantBlue)
+                    
+                    Text("of")
+                        .font(.title2)
+                        .fontWeight(.bold)
+                        .foregroundColor(.primary)
+                    
+                    Text(targetSteps.formatted())
+                        .font(.system(size: 48, weight: .bold))
+                        .foregroundColor(Color.vibrantBlue)
+                }
                 
                 Text("to unlock app")
                     .font(.headline)
@@ -53,11 +64,19 @@ struct StepUnlock: View {
                 Text("Walk \(stepsRemaining) more step to earn \(rewardMinutes) minutes")
                     .font(.subheadline)
                     .fontWeight(.bold)
-                    .foregroundColor(Color(red: 40/255, green: 27/255, blue: 164/255))
+                    .foregroundColor(Color.deepPurple)
                 
                 // Buttons
                 HStack(spacing: 16) {
-                    StartButton(action: onStart)
+                    if pedometer.isTracking {
+                        PauseButton {
+                            pedometer.pauseTracking()
+                        }
+                    } else {
+                        StartButton {
+                            pedometer.startTracking()
+                        }
+                    }
                     SkipButton(action: onSkip)
                 }
             }
@@ -66,12 +85,12 @@ struct StepUnlock: View {
             .frame(maxWidth: .infinity)
             .background(
                 RoundedRectangle(cornerRadius: 16)
-                    .fill(Color(red: 200/255, green: 235/255, blue: 215/255))
+                    .fill(Color.lightMint)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 20)
                     .strokeBorder(
-                        Color(red: 140/255, green: 130/255, blue: 255/255).opacity(0.5),
+                        Color.lightPurple.opacity(0.5),
                         lineWidth: 2
                     )
             )

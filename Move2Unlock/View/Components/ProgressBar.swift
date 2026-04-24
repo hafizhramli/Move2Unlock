@@ -2,9 +2,9 @@ import SwiftUI
 
 struct ProgressBar: View {
     var progress: Double // Range 0.0 to 1.0
-    var trackColor: Color = Color(red: 218/255, green: 226/255, blue: 255/255) // Light blue/purple track
-    var progressColor: Color = Color(red: 58/255, green: 100/255, blue: 250/255) // Vibrant blue
-    var progressBorderColor: Color = Color(red: 100/255, green: 95/255, blue: 255/255) // Outer border of progress
+    var trackColor: Color = .lavenderTrack // Light blue/purple track
+    var progressColor: Color = .vibrantBlue // Vibrant blue
+    var progressBorderColor: Color = .mediumPurple // Outer border of progress
     var height: CGFloat = 20
     
     var body: some View {

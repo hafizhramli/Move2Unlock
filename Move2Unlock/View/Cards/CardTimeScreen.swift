@@ -40,7 +40,7 @@ struct CardTimeScreen: View {
                     .font(.system(size: 16, weight: .bold))
                     .foregroundColor(.white)
                     .padding(8)
-                    .background(Color(red: 40/255, green: 27/255, blue: 164/255)) // Dark blue background
+                    .background(Color.deepPurple) // Dark blue background
                     .clipShape(Circle())
             }
             

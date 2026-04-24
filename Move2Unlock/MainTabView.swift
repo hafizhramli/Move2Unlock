@@ -9,9 +9,9 @@ import SwiftUI
 struct MainTabView: View {
     var body: some View {
         TabView {
-            Dashboard()
+            ScreenTime()
                 .tabItem {
-                    Label("Dashboard", systemImage: "heart.fill")
+                    Label("Screen Time", systemImage: "hourglass")
                 }
             
             Activity()

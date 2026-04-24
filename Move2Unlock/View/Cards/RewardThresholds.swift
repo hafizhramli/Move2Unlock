@@ -1,8 +1,8 @@
 import SwiftUI
 
 struct RewardThresholds: View {
-    @State private var stepsRequired: Int = 1000
-    @State private var timeRewardMinutes: Int = 15
+    @AppStorage("stepsRequired") private var stepsRequired: Int = 1000
+    @AppStorage("timeRewardMinutes") private var timeRewardMinutes: Int = 15
     @State private var showStepModal: Bool = false
     @State private var showTimeModal: Bool = false
 
@@ -15,13 +15,13 @@ struct RewardThresholds: View {
                     .fontWeight(.bold)
                 Spacer()
                 Image(systemName: "clock")
-                    .font(.system(size: 20, weight: .semibold))
-                    .foregroundColor(Color(red: 80/255, green: 70/255, blue: 200/255))
+                    .font(.system(size: 20, weight: .bold))
+                    .foregroundColor(.mediumPurple)
 //                    .padding(8)
-                    .background(
-                        Circle()
-                            .strokeBorder(Color(red: 80/255, green: 70/255, blue: 200/255), lineWidth: 1.5)
-                    )
+//                    .background(
+//                        Circle()
+//                            .strokeBorder(Color.mediumPurple, lineWidth: 1.5)
+//                    )
             }
 
             // Steps Required Row
@@ -92,7 +92,7 @@ struct RewardThresholds: View {
             .padding(.vertical, 16)
             .background(
                 RoundedRectangle(cornerRadius: 16)
-                    .fill(Color(red: 200/255, green: 235/255, blue: 215/255))
+                    .fill(Color.lightMint)
             )
         }
         .padding(.horizontal, 24)

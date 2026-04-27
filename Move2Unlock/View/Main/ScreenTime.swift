@@ -39,4 +39,5 @@ struct ScreenTime: View {
 
 #Preview {
     ScreenTime()
+        .environmentObject(SessionManager())
 }

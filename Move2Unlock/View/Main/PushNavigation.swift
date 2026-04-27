@@ -1,28 +1,22 @@
 import SwiftUI
-
-struct AppItem: Identifiable {
-    let id = UUID()
-    let name: String
-    let icon: String
-    var isEnabled: Bool
-}
+import FamilyControls
+import ManagedSettings
 
 struct PushNavigation: View {
     @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var familyControlsManager: FamilyControlsManager
     
-    // Data list aplikasi
-    @State private var apps: [AppItem] = [
-        AppItem(name: "Instagram", icon: "instagram", isEnabled: true),
-        AppItem(name: "Tik Tok", icon: "tiktok", isEnabled: true),
-        AppItem(name: "X", icon: "x", isEnabled: true),
-        AppItem(name: "Facebook", icon: "facebook", isEnabled: false),
-        AppItem(name: "Discord", icon: "discord", isEnabled: false)
-    ]
+    @State private var isPickerPresented = false
+    
+    // All apps that have been picked from the system picker
+    private var pickedApps: [ApplicationToken] {
+        Array(familyControlsManager.selection.applicationTokens)
+    }
     
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             
-            // Tombol Back
+            // Back Button
             HStack {
                 BackButton {
                     dismiss()
@@ -32,51 +26,120 @@ struct PushNavigation: View {
             .padding(.horizontal, 20)
             .padding(.top, 10)
             
-            // Judul Halaman
+            // Page Title
             Text("App List")
                 .font(.largeTitle)
                 .bold()
                 .padding(.horizontal, 20)
                 .padding(.top, 20)
-                .padding(.bottom, 30)
+                .padding(.bottom, 8)
             
-            // Daftar Aplikasi
+            Text("Toggle to restrict apps via Screen Time.")
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 24)
+            
+            // App List
             ScrollView(showsIndicators: false) {
-                VStack(spacing: 24) {
-                    ForEach($apps) { $app in
-                        HStack(spacing: 16) {
-                            
-                            // Ikon di atas GlassCardView
-                            ZStack {
-                                GlassCardView()
-                                Image(app.icon)
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 30, height: 30)
+                VStack(spacing: 0) {
+                    if pickedApps.isEmpty {
+                        // Empty state
+                        VStack(spacing: 12) {
+                            Image(systemName: "iphone.slash")
+                                .font(.system(size: 44))
+                                .foregroundColor(.gray)
+                            Text("No apps added yet")
+                                .font(.headline)
+                                .foregroundColor(.secondary)
+                            Text("Tap \"Add Apps\" to choose which apps to restrict.")
+                                .font(.subheadline)
+                                .foregroundColor(.secondary)
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 60)
+                    } else {
+                        ForEach(pickedApps, id: \.self) { token in
+                            AppToggleRow(
+                                token: token,
+                                isRestricted: familyControlsManager.isAppRestricted(token)
+                            ) { restricted in
+                                familyControlsManager.setAppRestricted(token, restricted: restricted)
                             }
                             
-                            // Nama Aplikasi
-                            Text(app.name)
-                                .font(.system(size: 18, weight: .medium))
-                            
-                            Spacer()
-                            
-                            // Toggle
-                            Toggle("", isOn: $app.isEnabled)
-                                .labelsHidden()
+                            Divider()
+                                .padding(.leading, 76)
                         }
                     }
                 }
+                .background(Color(UIColor.systemBackground))
+                .cornerRadius(16)
                 .padding(.horizontal, 20)
             }
             
+            Spacer()
+            
+            // Add Apps Button
+            Button {
+                isPickerPresented = true
+            } label: {
+                Label("Add Apps", systemImage: "plus.circle.fill")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.vibrantBlue)
+                    .foregroundColor(.white)
+                    .cornerRadius(16)
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 24)
         }
-        // Background menggunakan abu-abu muda supaya GlassCardView terlihat memukau
         .background(Color(.systemGray6).ignoresSafeArea())
         .navigationBarHidden(true)
+        .familyActivityPicker(
+            isPresented: $isPickerPresented,
+            selection: $familyControlsManager.selection
+        )
+    }
+}
+
+// MARK: - App Toggle Row
+
+struct AppToggleRow: View {
+    let token: ApplicationToken
+    let isRestricted: Bool
+    let onToggle: (Bool) -> Void
+    
+    var body: some View {
+        HStack(spacing: 16) {
+            // App icon from FamilyControls token
+            Label(token)
+                .labelStyle(.iconOnly)
+                .frame(width: 44, height: 44)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            
+            // App name from token label
+            Label(token)
+                .labelStyle(.titleOnly)
+                .font(.system(size: 17, weight: .medium))
+            
+            Spacer()
+            
+            Toggle("", isOn: Binding(
+                get: { isRestricted },
+                set: { onToggle($0) }
+            ))
+            .labelsHidden()
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
     }
 }
 
 #Preview {
-    PushNavigation()
+    NavigationStack {
+        PushNavigation()
+            .environmentObject(FamilyControlsManager.shared)
+    }
 }

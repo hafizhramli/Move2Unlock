@@ -28,7 +28,7 @@ struct DiagramDonat: View {
         DiagramDonat(progress: 0.8, lineWidth: 30)
             .frame(width: 250, height: 250)
         
-        DiagramDonat(progress: 0.35, lineWidth: 15)
-            .frame(width: 120, height: 120)
+//        DiagramDonat(progress: 0.35, lineWidth: 15)
+//            .frame(width: 120, height: 120)
     }
 }

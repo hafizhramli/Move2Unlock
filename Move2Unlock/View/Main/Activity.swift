@@ -39,4 +39,5 @@ struct Activity: View {
 
 #Preview {
     Activity()
+        .environmentObject(SessionManager())
 }

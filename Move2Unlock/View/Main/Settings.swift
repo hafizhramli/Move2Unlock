@@ -5,8 +5,11 @@
 //  Created by Hafizh Ramli on 12/04/26.
 //
 import SwiftUI
+import FamilyControls
 
 struct Settings: View {
+    @EnvironmentObject var familyControlsManager: FamilyControlsManager
+    
     var body: some View {
         NavigationStack {
             ZStack {
@@ -44,5 +47,6 @@ struct Settings: View {
 
 #Preview {
     Settings()
+        .environmentObject(FamilyControlsManager.shared)
 }
 

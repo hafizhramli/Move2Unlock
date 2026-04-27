@@ -1,15 +1,66 @@
 import SwiftUI
 
 struct SessionStatus: View {
-    var title: String = "Session Status"
-    var statusTitle: String = "No activity session"
-    var statusSubtitle: String = "walk 1,000 steps to unlock 15 minutes"
-    var isLocked: Bool = true
+    @EnvironmentObject var sessionManager: SessionManager
+    
+    var isLocked: Bool {
+        !sessionManager.isUnlocked
+    }
+    
+    var title: String {
+        "Session Status"
+    }
+    
+    var statusTitle: String {
+        if sessionManager.isUnlocked {
+            return "Activity session"
+        } else if sessionManager.isTracking {
+            return "Walking to unlock..."
+        } else {
+            return "No activity session"
+        }
+    }
+    
+    var statusSubtitle: String {
+        if sessionManager.isUnlocked {
+            let minutesLeft = Int(ceil(Double(sessionManager.remainingRewardSeconds) / 60.0))
+            return "You Have \(minutesLeft) Minutes to Access App"
+        } else if sessionManager.isTracking {
+            let remaining = max(0, sessionManager.targetSteps - sessionManager.currentSteps)
+            return "walk \(remaining.formatted()) steps to unlock \(sessionManager.rewardMinutes) minutes"
+        } else {
+            return "Start a session to unlock apps"
+        }
+    }
+    
+    var progressText: String {
+        if sessionManager.isUnlocked {
+            let totalSeconds = sessionManager.rewardMinutes * 60
+            let elapsedSeconds = max(0, totalSeconds - sessionManager.remainingRewardSeconds)
+            let elapsedMinutes = elapsedSeconds / 60
+            let percentage = totalSeconds > 0 ? Int((Double(elapsedSeconds) / Double(totalSeconds)) * 100) : 0
+            return "Progress \(elapsedMinutes) m of \(sessionManager.rewardMinutes) m (\(percentage)%)"
+        } else if sessionManager.isTracking {
+            let percentage = sessionManager.targetSteps > 0 ? Int((Double(sessionManager.currentSteps) / Double(sessionManager.targetSteps)) * 100) : 0
+            return "Progress \(percentage)% of 100%"
+        } else {
+            return "Progress 0% of 100%"
+        }
+    }
+    
+    var progressRatio: Double {
+        if sessionManager.isUnlocked {
+            let totalSeconds = sessionManager.rewardMinutes * 60
+            return totalSeconds > 0 ? Double(totalSeconds - sessionManager.remainingRewardSeconds) / Double(totalSeconds) : 0
+        } else {
+            return sessionManager.targetSteps > 0 ? Double(sessionManager.currentSteps) / Double(sessionManager.targetSteps) : 0
+        }
+    }
     
     var body: some View {
-        HStack(alignment: .center) {
-            // Left Content Module
-            VStack(alignment: .leading, spacing: 20) {
+        VStack(spacing: 20) {
+            // Header & Status Title
+            VStack(alignment: .leading, spacing: 16) {
                 // Header (Lock & Title)
                 HStack(spacing: 8) {
                     Image(systemName: isLocked ? "lock.fill" : "lock.open.fill")
@@ -17,30 +68,45 @@ struct SessionStatus: View {
                 }
                 .font(.title2.bold())
                 
-                // Status Description
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(statusTitle)
-                        .font(.title3.bold())
+                // Status Title
+                Text(statusTitle)
+                    .font(.title3.bold())
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            
+            // Progress Bar
+            GeometryReader { geometry in
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(Color.lavenderTrack)
+                        .frame(height: 24)
                     
-                    Text(statusSubtitle)
-                        .font(.subheadline)
-                        .fontWeight(.bold)
-                        .foregroundColor(.gray)
+                    Capsule()
+                        .fill(Color.vibrantBlue)
+                        .frame(width: max(0, geometry.size.width * progressRatio), height: 24)
+                        .animation(.linear, value: progressRatio)
                 }
             }
+            .frame(height: 24)
             
-            Spacer(minLength: 16)
-            
-            // Right Content Module (Social App Grid)
+            // Progress Text & Subtitle
             VStack(spacing: 8) {
-                HStack(spacing: 8) {
-                    IconGlassBox(imageName: "instagram")
-                    IconGlassBox(imageName: "tiktok")
-                }
-                HStack(spacing: 8) {
-                    IconGlassBox(imageName: "x")
-                    IconGlassBox(systemName: "ellipsis")
-                }
+                Text(progressText)
+                    .font(.headline)
+                    .fontWeight(.bold)
+                
+                Text(statusSubtitle)
+                    .font(.subheadline)
+                    .fontWeight(.bold)
+                    .foregroundColor(.gray)
+            }
+            
+            // Social App Row
+            HStack(spacing: 16) {
+                IconGlassBox(imageName: "instagram")
+                IconGlassBox(imageName: "x")
+                IconGlassBox(imageName: "tiktok")
+                IconGlassBox(systemName: "ellipsis")
             }
         }
         .padding(.horizontal, 24)
@@ -86,5 +152,6 @@ struct IconGlassBox: View {
         
         SessionStatus()
             .padding()
+            .environmentObject(SessionManager())
     }
 }

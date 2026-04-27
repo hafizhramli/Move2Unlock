@@ -3,19 +3,19 @@ import SwiftUI
 struct StepUnlock: View {
     @AppStorage("stepsRequired") private var targetSteps: Int = 1000
     @AppStorage("timeRewardMinutes") private var rewardMinutes: Int = 15
-    @StateObject private var pedometer = PedometerManager()
+    @EnvironmentObject var sessionManager: SessionManager
     
     var onSkip: () -> Void = {}
     
     // Remaining steps to reach the target
     var stepsRemaining: Int {
-        max(0, targetSteps - pedometer.currentSteps)
+        max(0, targetSteps - sessionManager.currentSteps)
     }
     
     // Progress ratio for the bar
     var progress: Double {
         if targetSteps == 0 { return 0 }
-        return Double(pedometer.currentSteps) / Double(targetSteps)
+        return Double(sessionManager.currentSteps) / Double(targetSteps)
     }
     
     var body: some View {
@@ -37,7 +37,7 @@ struct StepUnlock: View {
             // Step Count
             VStack(alignment: .leading, spacing: 4) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text("\(pedometer.currentSteps)")
+                    Text("\(sessionManager.currentSteps)")
                         .font(.system(size: 48, weight: .bold))
                         .foregroundColor(Color.vibrantBlue)
                     
@@ -68,13 +68,13 @@ struct StepUnlock: View {
                 
                 // Buttons
                 HStack(spacing: 16) {
-                    if pedometer.isTracking {
+                    if sessionManager.isTracking {
                         PauseButton {
-                            pedometer.pauseTracking()
+                            sessionManager.pauseSession()
                         }
                     } else {
                         StartButton {
-                            pedometer.startTracking()
+                            sessionManager.startSession(targetSteps: targetSteps, rewardMinutes: rewardMinutes)
                         }
                     }
                     SkipButton(action: onSkip)
@@ -113,5 +113,6 @@ struct StepUnlock: View {
         
         StepUnlock()
             .padding(20)
+            .environmentObject(SessionManager())
     }
 }

@@ -38,10 +38,10 @@ struct ProgressBar: View {
         ProgressBar(progress: 0.6)
             .padding(.horizontal)
             
-        ProgressBar(progress: 0.25, height: 12)
-            .padding(.horizontal)
-            
-        ProgressBar(progress: 0.9, height: 30)
-            .padding(.horizontal)
+//        ProgressBar(progress: 0.25, height: 12)
+//            .padding(.horizontal)
+//            
+//        ProgressBar(progress: 0.9, height: 30)
+//            .padding(.horizontal)
     }
 }

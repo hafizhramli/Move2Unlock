@@ -5,6 +5,7 @@
 //  Created by Hafizh Ramli on 17/04/26.
 //
 import SwiftUI
+import FamilyControls
 
 struct MainTabView: View {
     var body: some View {
@@ -29,4 +30,6 @@ struct MainTabView: View {
 
 #Preview {
     MainTabView()
+        .environmentObject(SessionManager())
+        .environmentObject(FamilyControlsManager.shared)
 }

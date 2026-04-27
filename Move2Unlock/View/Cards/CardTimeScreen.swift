@@ -97,8 +97,8 @@ struct CardTimeScreen: View {
                 .padding()
             
             // Case 2: Demonstrating reusability with a different quota
-            CardTimeScreen(usedMinutes: 150, totalMinutes: 180)
-                .padding()
+//            CardTimeScreen(usedMinutes: 150, totalMinutes: 180)
+//                .padding()
         }
     }
 }

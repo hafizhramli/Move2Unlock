@@ -5,3 +5,7 @@ extension Color {
     /// RGB: (80, 70, 200)
     static let mediumPurple = Color(red: 80/255, green: 70/255, blue: 200/255)
 }
+
+#Preview {
+    Color.mediumPurple
+}
